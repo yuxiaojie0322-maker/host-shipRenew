@@ -50,14 +50,7 @@ jobs:
           PROXY_NODE: ${{ secrets.PROXY_NODE || vars.PROXY_NODE || secrets.NODE_LINK || vars.NODE_LINK || secrets.SINGBOX_CONFIG || vars.SINGBOX_CONFIG }}
         run: python -u private-scripts/host-ship/main.py
 
-      - name: 归档运行截图
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: hostship-screenshots-${{ github.run_number }}
-          path: output/screenshots/*.png
-          retention-days: 7
-          if-no-files-found: ignore
+# 截图上传已停用以避免泄露敏感信息
 
       - name: 自动清理历史工作流记录
         if: always()
